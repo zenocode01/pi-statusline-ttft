@@ -1,0 +1,59 @@
+{
+  "name": "pi-statusline-ttft",
+  "version": "0.51.6-ttft.1",
+  "description": "Pi statusline (upstream @narumitw/pi-statusline) plus ttft / prefill / speed segments for streaming performance.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi",
+    "statusline",
+    "footer",
+    "ttft"
+  ],
+  "files": [
+    "src",
+    "dist",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./dist/index.ts"
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build-runtime.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "node --check scripts/build-runtime.mjs && npm run build && npm run typecheck && npm run smoke && npm test",
+    "smoke": "node test/smoke.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-tui": "1.8.0",
+    "@types/node": "26.6.11",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zenocode01/pi-statusline-ttft"
+  },
+  "dependencies": {
+    "@narumitw/pi-tui-kit": "^0.75.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
